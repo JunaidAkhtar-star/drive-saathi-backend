@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="out">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/mobile/build/app/intermediates/project_dex_archive/debug/dexBuilderDebug/out/0fc9022abcee9756fe13d8a19fbfed49e8fea2cb16df5c5a21f581a87460b9ed_2.jar!/" />
+      <root url="jar://$PROJECT_DIR$/mobile/build/app/intermediates/project_dex_archive/debug/dexBuilderDebug/out/0fc9022abcee9756fe13d8a19fbfed49e8fea2cb16df5c5a21f581a87460b9ed_3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/mobile/build/app/intermediates/project_dex_archive/debug/dexBuilderDebug/out/0fc9022abcee9756fe13d8a19fbfed49e8fea2cb16df5c5a21f581a87460b9ed_0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/mobile/build/app/intermediates/project_dex_archive/debug/dexBuilderDebug/out/0fc9022abcee9756fe13d8a19fbfed49e8fea2cb16df5c5a21f581a87460b9ed_1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

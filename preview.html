@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Saathi - Device Preview</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        .preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .phone {
+            width: 280px;
+            height: 580px;
+            background: #000;
+            border-radius: 35px;
+            padding: 12px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .phone::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 22px;
+            background: #1a1a1a;
+            border-radius: 15px;
+        }
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+        .app-bar {
+            background: #4CAF50;
+            padding: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .content {
+            padding: 15px;
+            height: calc(100% - 120px);
+            overflow-y: auto;
+        }
+        .splash-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+        }
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        .app-title {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .app-subtitle {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+        }
+        .loading {
+            margin-top: 30px;
+            color: white;
+        }
+        .login-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 20px;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header h2 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        .input-field {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .input-field input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            outline: none;
+        }
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+        }
+        .vehicle-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .vehicle-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .vehicle-info h3 {
+            font-size: 16px;
+            color: #333;
+        }
+        .vehicle-info p {
+            font-size: 12px;
+            color: #666;
+        }
+        .fab {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(76,175,80,0.4);
+        }
+        .booking-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .service-select {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .garage-info {
+            background: #f0f8f0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4CAF50;
+        }
+        .garage-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .garage-info p {
+            font-size: 12px;
+            color: #666;
+        }
+        .price-tag {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+        }
+        .status-chip {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-pending { background: #fff3e0; color: #ff9800; }
+        .status-assigned { background: #e3f2fd; color: #2196f3; }
+        .status-complete { background: #e8f5e9; color: #4CAF50; }
+        .tracking-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .eta-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .history-item {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 15px;
+        }
+        .history-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .history-details h4 {
+            font-size: 14px;
+            color: #333;
+        }
+        .history-details p {
+            font-size: 12px;
+            color: #666;
+        }
+        .tab-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #eee;
+        }
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #999;
+            font-size: 10px;
+        }
+        .tab-item.active {
+            color: #4CAF50;
+        }
+        .tab-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚗 Drive Saathi - Device Preview</h1>
+    
+    <div class="preview-container">
+        
+        <!-- Screen 1: Splash Screen -->
+        <div class="phone">
+            <div class="screen">
+                <div class="splash-content">
+                    <div class="logo">🚗</div>
+                    <div class="app-title">Drive Saathi</div>
+                    <div class="app-subtitle">Your Vehicle Service Partner</div>
+                    <div class="loading">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 2: Login Screen -->
+        <div class="phone">
+            <div class="screen">
+                <div class="login-content">
+                    <div class="login-header" style="margin-top: 40px;">
+                        <h2>Welcome Back</h2>
+                        <p>Login to continue</p>
+                    </div>
+                    <div class="input-field">
+                        <input type="text" placeholder="Phone Number" value="+91 9876543210">
+                    </div>
+                    <div class="input-field">
+                        <input type="text" placeholder="OTP" value="123456">
+                    </div>
+                    <button class="btn">Login</button>
+                    <button class="btn btn-secondary">Send OTP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Home Screen -->
+        <div class="phone">
+            <div class="screen">
+                <div class="app-bar">
+                    <span>🚗</span> Drive Saathi
+                </div>
+                <div class="content">
+                    <h3 style="margin-bottom: 15px; color: #333;">My Vehicles</h3>
+                    
+                    <div class="vehicle-card">
+                        <div class="vehicle-icon">🏍️</div>
+                        <div class="vehicle-info">
+                            <h3>Hero Splendor</h3>
+                            <p>OD 01 AB 1234 • 2022</p>
+                        </div>
+                    </div>
+                    
+                    <div class="vehicle-card">
+                        <div class="vehicle-icon">🚗</div>
+                        <div class="vehicle-info">
+                            <h3>Maruti Swift</h3>
+                            <p>OD 02 CD 5678 • 2023</p>
+                        </div>
+                    </div>
+                    
+                    <div class="vehicle-card">
+                        <div class="vehicle-icon">🚜</div>
+                        <div class="vehicle-info">
+                            <h3>Mahindra Tractor</h3>
+                            <p>OD 03 EF 9012 • 2021</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fab">+</div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Booking Screen -->
+        <div class="phone">
+            <div class="screen">
+                <div class="app-bar">
+                    <span>🔧</span> Book Service
+                </div>
+                <div class="content">
+                    <div class="service-select">
+                        <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Select Service</p>
+                        <select style="width: 100%; border: none; background: transparent; font-size: 16px; outline: none;">
+                            <option>Oil Change - ₹500</option>
+                            <option>Full Service - ₹1500</option>
+                            <option>Repair - ₹800</option>
+                        </select>
+                    </div>
+                    
+                    <div class="garage-info">
+                        <h4>🏪 Bajrang Hero Garage</h4>
+                        <p>2.5 km away • Bhubaneswar</p>
+                        <p style="margin-top: 5px; color: #4CAF50; font-weight: bold;">Auto-selected (Nearest)</p>
+                    </div>
+                    
+                    <div class="price-tag">Confirm Booking ₹800</div>
+                    
+                    <button class="btn">Confirm & Pay</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 5: Tracking Screen -->
+        <div class="phone">
+            <div class="screen">
+                <div class="app-bar">
+                    <span>📍</span> Live Tracking
+                </div>
+                <div class="content">
+                    <div class="tracking-card">
+                        <span class="status-chip status-assigned">GARAGE ASSIGNED</span>
+                        <h3 style="margin: 15px 0;">Bajrang Hero Garage</h3>
+                        <p style="color: #666;">Your vehicle is being serviced</p>
+                        <div class="eta-badge">🕐 ETA: 45 mins</div>
+                    </div>
+                    
+                    <div class="tracking-card">
+                        <h4 style="margin-bottom: 10px;">Service Progress</h4>
+                        <div style="text-align: left; font-size: 13px; color: #666;">
+                            <p>✓ Booking Confirmed</p>
+                            <p style="color: #4CAF50;">→ Garage Assigned</p>
+                            <p>○ Service in Progress</p>
+                            <p>○ Service Complete</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn">View on Map</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 6: Health Screen -->
+        <div class="phone">
+            <div class="screen">
+                <div class="app-bar">
+                    <span>💚</span> Vehicle Health
+                </div>
+                <div class="content">
+                    <h3 style="margin-bottom: 15px; color: #333;">Service History</h3>
+                    
+                    <div class="history-item">
+                        <div class="history-icon">🔧</div>
+                        <div class="history-details">
+                            <h4>Oil Change</h4>
+                            <p>Bajrang Hero Garage • Jan 2024</p>
+                            <p style="color: #4CAF50; font-weight: bold;">₹500 • Completed</p>
+                        </div>
+                    </div>
+                    
+                    <div class="history-item">
+                        <div class="history-icon">🔧</div>
+                        <div class="history-details">
+                            <h4>Full Service</h4>
+                            <p>Sahoo Hero Garage • Nov 2023</p>
+                            <p style="color: #4CAF50; font-weight: bold;">₹1500 • Completed</p>
+                        </div>
+                    </div>
+                    
+                    <div class="history-item">
+                        <div class="history-icon">🔧</div>
+                        <div class="history-details">
+                            <h4>Brake Repair</h4>
+                            <p>Padma Maruti Garage • Aug 2023</p>
+                            <p style="color: #4CAF50; font-weight: bold;">₹800 • Completed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-bar">
+                    <div class="tab-item">
+                        <span class="tab-icon">🏠</span>
+                        Home
+                    </div>
+                    <div class="tab-item active">
+                        <span class="tab-icon">💚</span>
+                        Health
+                    </div>
+                    <div class="tab-item">
+                        <span class="tab-icon">👤</span>
+                        Profile
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
